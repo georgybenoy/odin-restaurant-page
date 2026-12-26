@@ -1,12 +1,34 @@
 # Alder — Wood-Fired Coastal Kitchen
 
-A responsive restaurant website built with HTML5, CSS3, vanilla JavaScript (ES6 modules), and Webpack 5 for [The Odin Project](https://www.theodinproject.com/) Restaurant Page curriculum.
+A responsive restaurant website built with HTML5, CSS3, vanilla JavaScript (ES6 modules), and Webpack 5 for [The Odin Project](https://www.theodinproject.com/) **Restaurant Page** curriculum.
 
-Every section of the Home, Menu, and Contact pages is generated dynamically via JavaScript DOM APIs inside `<div id="content">` rather than hardcoded into `src/index.html`.
+All page content across the Home, Menu, and Contact tabs is dynamically created with JavaScript DOM APIs inside `<div id="content">` rather than hardcoded into `src/index.html`.
+
+![Alder restaurant website home preview](screenshots/home-preview.png)
+
+## Features
+
+- **Dynamic Tabbed Navigation**: Instant client-side switching between **Home**, **Menu**, and **Contact** views with active tab indicators (`aria-current="page"`), smooth reveal animations, and clean DOM clearing (`replaceChildren()`).
+- **Home Page (`src/modules/home.js`)**: Editorial hero showcase, featured signature dishes with local photography, restaurant story section, and reservation/menu calls to action.
+- **Menu Page (`src/modules/menu.js`)**: Four seasonal courses (*Raw & Chilled*, *Small Plates & Hearth Bread*, *From the Alder Hearth*, *Pastry & Cellar Pairings*) with interactive course filter pills, dietary notes, and pricing.
+- **Contact & Reservations (`src/modules/contact.js`)**: Waterfront address, click-to-call/email details, opening hours, private dining details, and a reservation enquiry form with inline client-side validation and confirmation summary.
+- **Responsive Design**: Custom CSS design tokens (`Fraunces` + `Instrument Sans`), accessible focus states, `prefers-reduced-motion` support, and mobile-to-desktop grid layouts.
+
+<details>
+<summary>Additional Screenshots (Menu &amp; Contact)</summary>
+
+![Alder menu page preview](screenshots/menu-preview.png)
+
+![Alder contact and reservations page preview](screenshots/contact-preview.png)
+
+</details>
 
 ## Project Structure
 
 ```text
+├── .github/workflows/
+│   └── deploy.yml          # GitHub Actions workflow for GitHub Pages
+├── screenshots/            # README preview screenshots
 ├── src/
 │   ├── index.html          # Minimal HTML skeleton, header navigation, and #content mount
 │   ├── index.js            # Entry point, module imports, and tab-switching controller
@@ -42,19 +64,18 @@ Every section of the Home, Menu, and Contact pages is generated dynamically via 
 
 `webpack.config.js` sets `output.publicPath: ''` and emits hashed assets under `dist/assets/`, so relative paths resolve cleanly both at a custom domain root and at `https://<username>.github.io/<repo-name>/`.
 
-### Option 1: Push `dist/` to `gh-pages` branch
+### Option 1: Automated GitHub Actions Deployment
 
-1. Ensure `dist/` is built and committed on a deployment commit (or temporarily staged if `dist/` is gitignored):
-   ```bash
-   npm run build
-   git add dist -f
-   git commit -m "Build production bundle for GitHub Pages"
-   git subtree push --prefix dist origin gh-pages
-   ```
-2. In your GitHub repository **Settings → Pages**, set the source branch to `gh-pages` (`/` root).
+1. In your GitHub repository **Settings → Pages**, set **Source** to **GitHub Actions**.
+2. Push to `main` — [.github/workflows/deploy.yml](.github/workflows/deploy.yml) installs dependencies, runs `npm run build`, and publishes `./dist`.
 
-### Option 2: Automated GitHub Actions Deployment
+### Option 2: Push `dist/` to `gh-pages` branch
 
-You can also deploy automatically on push to `main` using GitHub Actions (`.github/workflows/deploy.yml` included in this repository):
-1. In GitHub **Settings → Pages**, set **Source** to **GitHub Actions**.
-2. Push to `main` — the workflow installs dependencies, runs `npm run build`, and publishes `./dist`.
+```bash
+npm run build
+git add dist -f
+git commit -m "Build production bundle for GitHub Pages"
+git subtree push --prefix dist origin gh-pages
+```
+
+Then set **Settings → Pages** source branch to `gh-pages` (`/` root).
